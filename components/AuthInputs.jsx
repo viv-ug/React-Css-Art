@@ -1,15 +1,22 @@
 import { useState } from 'react';
-import { styled } from  'styled-components';
-// import Button from './Button';
+import { styled } from 'styled-components';
 import CustomInput from './Input';
+
+// ✅ Define Label with styled-components
+const Label = styled.label`
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: ${(props) => (props.$invalid ? '#b91c1c' : '#1f2937')};
+`;
 
 const ControlContainer = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-bottom: 1.5rem;`
+  margin-bottom: 1.5rem;
+`;
 
-  
 const Button = styled.button`
   padding: 1rem 2rem;
   font-weight: 600;
@@ -20,10 +27,10 @@ const Button = styled.button`
   border-radius: 6px;
   border: none;
 
-  &:hover{
-  background-color: #f0920e;
+  &:hover {
+    background-color: #f0920e;
   }
-`
+`;
 
 export default function AuthInputs() {
   const [enteredEmail, setEnteredEmail] = useState('');
@@ -48,36 +55,33 @@ export default function AuthInputs() {
   return (
     <div id="auth-inputs">
       <div className="controls">
-        <p>
-          <Label $invalid = {emailNotValid}>Email</Label>
-
-           {/* className={`label ${emailNotValid ? 'invalid' : ''}`} */}
-           {/* >Email</Label> */}
-          <Input $invalid ={emailNotValid}
+        {/* Email */}
+        <ControlContainer>
+          <Label $invalid={emailNotValid}>Email</Label>
+          <CustomInput
+            $invalid={emailNotValid}
             type="email"
-            // style={{
-            //   backgroundColor: emailNotValid ? '#fed2d2' : '#d1d5db'
-            // }}
-            // className={emailNotValid ? 'invalid' : undefined}
             onChange={(event) => handleInputChange('email', event.target.value)}
           />
-        </p>
-        <p>
-          <Label $invalid={passwordNotValid}> Password </Label>
-           {/* className={`label ${emailNotValid ? 'invalid' : ''}`}Password</Label> */}
-          
-          <Input $invalid={passwordNotValid}
+          {emailNotValid && <p className="error">Please enter a valid email.</p>}
+        </ControlContainer>
+
+        {/* Password */}
+        <ControlContainer>
+          <Label $invalid={passwordNotValid}>Password</Label>
+          <CustomInput
+            $invalid={passwordNotValid}
             type="password"
-            // style={{
-            //   backgroundColor: emailNotValid ? '#fed2d2' : '#d1d5db'
-            // }}
-            className={passwordNotValid ? 'invalid' : undefined}
             onChange={(event) =>
               handleInputChange('password', event.target.value)
             }
           />
-        </p>
+          {passwordNotValid && (
+            <p className="error">Password must be at least 6 characters.</p>
+          )}
+        </ControlContainer>
       </div>
+
       <div className="actions">
         <button type="button" className="text-button">
           Create a new account
